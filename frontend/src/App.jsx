@@ -1,30 +1,23 @@
-import { useEffect, useState } from "react";
-import api from "./services/api";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Practice from "./pages/Practice";
 
-function App() {
-  const [status, setStatus] = useState("loading");
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    api
-      .get("/health")
-      .then((res) => {
-        setMessage(res.data.message);
-        setStatus("connected");
-      })
-      .catch(() => setStatus("error"));
-  }, []);
-
+export default function App() {
   return (
-    <div style={{ padding: "2rem", textAlign: "left" }}>
-      <h1>AI Interview Preparation System</h1>
-      {status === "loading" && <p>Checking backend...</p>}
-      {status === "connected" && <p style={{ color: "green" }}>{message}</p>}
-      {status === "error" && (
-        <p style={{ color: "red" }}>Cannot reach the backend. Is it running on port 8080?</p>
-      )}
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/practice/:subcategoryId" element={<ProtectedRoute><Practice /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
-
-export default App;
