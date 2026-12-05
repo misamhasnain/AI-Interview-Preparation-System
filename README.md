@@ -104,3 +104,34 @@ Add screenshots here (login, dashboard, practice, history, admin panel).
 ## Author
 
 Misam Hasnain, DUET.
+## Data Structures and OOP
+
+All three data structures are implemented manually in Java (package `com.aiinterview.backend.dsa`). No `java.util.Stack`, `Queue`, `Deque`, `LinkedList` or `TreeMap` is used.
+
+| Structure | Class | Used in the app |
+|---|---|---|
+| Binary Search Tree | `BinarySearchTree`, `QuestionIndex` | Search page: A-Z list (in-order traversal), "starts with" (range search), keyword search |
+| Queue (FIFO) | `LinkedQueue` | Mock Interview: questions are asked in first-in, first-out order |
+| Stack (LIFO) | `LinkedStack` | Mock Interview: Back button (visited stack) and forward stack |
+
+Endpoints: `GET /api/search/questions?mode=all|prefix|keyword&q=` and `POST /api/mock/start`, `/api/mock/{id}/next`, `/api/mock/{id}/previous`.
+
+### OOP concepts
+
+- **Encapsulation:** `InterviewQuestion` has private final fields, validated in its constructor.
+- **Inheritance:** `LinkedStack` and `LinkedQueue` extend `AbstractLinkedStructure`; `McqQuestion` and `DescriptiveQuestion` extend `InterviewQuestion`.
+- **Abstraction:** `AbstractLinkedStructure` and `InterviewQuestion` are abstract classes with abstract methods.
+- **Interfaces:** `Container`, `LinearStructure`, `Searchable`.
+- **Polymorphism:** `McqQuestion` overrides `matches()` to also search its options; one `drain(LinearStructure)` method works for both stack and queue.
+- **Classes and objects:** `QuestionIndex`, `MockInterviewSession`, and the service classes.
+
+### Tests
+
+`DsaSelfTest` covers push, pop, peek, enqueue, dequeue, BST insert, search, delete, traversals, range search and the empty-structure exceptions (64 checks, 0 failed).
+
+Run: `java -cp "target/test-classes;target/classes" com.aiinterview.backend.dsa.DsaSelfTest`
+
+### Limitations
+
+- The BST is not self-balancing, so its height depends on insertion order.
+- Mock interview sessions are kept in memory and are lost on server restart.
