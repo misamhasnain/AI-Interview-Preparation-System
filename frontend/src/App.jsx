@@ -9,6 +9,8 @@ import Category from "./pages/Category";
 import AdminRoute from "./components/AdminRoute";
 import Admin from "./pages/Admin";
 import History from "./pages/History";
+import Search from "./pages/Search";
+import Mock from "./pages/Mock";
 
 export default function App() {
   return (
@@ -23,6 +25,9 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
                     <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
                               <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
+
+                            <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
+          <Route path="/mock" element={<ProtectedRoute><Mock /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

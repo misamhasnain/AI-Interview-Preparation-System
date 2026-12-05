@@ -19,7 +19,8 @@ export default function Navbar() {
         {user && (
           <div className="flex items-center gap-4 text-sm">
                         <Link to="/history" className="text-indigo-600 font-medium">History</Link>
-
+                        <Link to="/search" className="text-indigo-600 font-medium">Search</Link>
+            <Link to="/mock" className="text-indigo-600 font-medium">Mock Interview</Link>
                         {user.role === "ADMIN" && (
               <Link to="/admin" className="text-indigo-600 font-medium">Admin</Link>
             )}
