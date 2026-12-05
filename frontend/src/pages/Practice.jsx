@@ -18,7 +18,7 @@ export default function Practice() {
     api
       .get("/practice/questions", { params: { subcategoryId } })
       .then((res) => setQuestions(res.data))
-      .catch(() => setError("Questions load nahi huay"));
+      .catch(() => setError("Could not load questions"));
   }, [subcategoryId]);
 
   async function handleSubmit() {
@@ -32,7 +32,7 @@ export default function Practice() {
       .filter((a) => a.selectedOptionId || (a.answerText && a.answerText.trim()));
 
     if (answers.length === 0) {
-      setError("Kam az kam ek sawal ka jawab do");
+      setError("Answer at least one question");
       return;
     }
     setSubmitting(true);
@@ -61,7 +61,7 @@ export default function Practice() {
     } catch (err) {
       setFeedback((s) => ({
         ...s,
-        [q.id]: err.response?.data?.message || "AI feedback nahi mila",
+        [q.id]: err.response?.data?.message || "Could not get AI feedback",
       }));
     } finally {
       setFeedbackLoading((s) => ({ ...s, [q.id]: false }));
@@ -118,7 +118,7 @@ export default function Practice() {
                 <textarea
                   rows={4}
                   disabled={!!result}
-                  placeholder="Apna jawab likho..."
+                  placeholder="Write your answer..."
                   value={texts[q.id] || ""}
                   onChange={(e) => setTexts({ ...texts, [q.id]: e.target.value })}
                   className="w-full border rounded px-3 py-2"
@@ -129,7 +129,7 @@ export default function Practice() {
                 <div className="text-sm bg-gray-50 rounded p-3 space-y-1">
                   {r.correct !== null && (
                     <p className={r.correct ? "text-green-700" : "text-red-700"}>
-                      {r.correct ? "Sahi jawab" : "Galat jawab"}
+                      {r.correct ? "Correct" : "Incorrect"}
                     </p>
                   )}
                   {r.explanation && <p>Explanation: {r.explanation}</p>}
@@ -171,7 +171,7 @@ export default function Practice() {
             onClick={() => window.location.reload()}
             className="bg-gray-200 rounded px-4 py-2 hover:bg-gray-300"
           >
-            Dobara try karo
+            Try again
           </button>
         )}
       </main>

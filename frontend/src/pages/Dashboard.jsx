@@ -11,7 +11,7 @@ export default function Dashboard() {
     api
       .get("/categories")
       .then((res) => setCategories(res.data))
-      .catch(() => setError("Categories load nahi hui"));
+      .catch(() => setError("Could not load categories"));
   }, []);
 
   return (

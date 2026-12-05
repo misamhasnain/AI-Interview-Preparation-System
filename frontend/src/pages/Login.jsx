@@ -52,7 +52,7 @@ export default function Login() {
           {loading ? "Logging in..." : "Login"}
         </button>
         <p className="text-sm text-gray-600">
-          Account nahi hai? <Link to="/register" className="text-indigo-600">Register</Link>
+          Don't have an account? <Link to="/register" className="text-indigo-600">Register</Link>
         </p>
       </form>
     </div>

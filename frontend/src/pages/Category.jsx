@@ -14,7 +14,7 @@ export default function Category() {
     api
       .get(`/categories/${categoryId}/subcategories`)
       .then((res) => setSubcategories(res.data))
-      .catch(() => setError("Subcategories load nahi huin"))
+      .catch(() => setError("Could not load subcategories"))
       .finally(() => setLoading(false));
   }, [categoryId]);
 
@@ -26,7 +26,7 @@ export default function Category() {
         <h1 className="text-2xl font-bold">{location.state?.name || "Subcategories"}</h1>
         {error && <p className="text-red-600">{error}</p>}
         {!loading && !error && subcategories.length === 0 && (
-          <p className="text-gray-600">Is category mein abhi koi subcategory nahi hai.</p>
+          <p className="text-gray-600">This category has no subcategories yet.</p>
         )}
         <div className="grid sm:grid-cols-2 gap-4">
           {subcategories.map((s) => (
@@ -37,7 +37,7 @@ export default function Category() {
             >
               <h2 className="font-semibold">{s.name}</h2>
               <p className="text-sm text-gray-600">{s.description}</p>
-              <p className="text-sm text-indigo-600 mt-2">Practice shuru karo &rarr;</p>
+              <p className="text-sm text-indigo-600 mt-2">Start practice &rarr;</p>
             </Link>
           ))}
         </div>

@@ -60,7 +60,7 @@ export default function Register() {
           {loading ? "Creating..." : "Register"}
         </button>
         <p className="text-sm text-gray-600">
-          Pehle se account hai? <Link to="/login" className="text-indigo-600">Login</Link>
+          Already have an account? <Link to="/login" className="text-indigo-600">Login</Link>
         </p>
       </form>
     </div>

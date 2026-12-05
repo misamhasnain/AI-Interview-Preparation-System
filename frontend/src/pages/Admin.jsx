@@ -62,7 +62,7 @@ export default function Admin() {
       setNewSub("");
       await loadSubcategories(categoryId);
     } catch (err) {
-      setError(err.response?.data?.message || "Subcategory nahi bani");
+      setError(err.response?.data?.message || "Could not create subcategory");
     }
   }
 
@@ -106,7 +106,7 @@ export default function Admin() {
     setError("");
     setMessage("");
     if (!subcategoryId) {
-      setError("Pehle subcategory chuno");
+      setError("Please select a subcategory first");
       return;
     }
     const body = {
@@ -121,26 +121,26 @@ export default function Admin() {
     try {
       if (editingId) {
         await api.put(`/questions/${editingId}`, body);
-        setMessage("Sawal update ho gaya");
+        setMessage("Question updated");
       } else {
         await api.post("/questions", body);
-        setMessage("Sawal ban gaya");
+        setMessage("Question created");
       }
       resetForm();
       await loadQuestions(subcategoryId);
     } catch (err) {
-      setError(err.response?.data?.message || "Save nahi hua");
+      setError(err.response?.data?.message || "Could not save");
     }
   }
 
   async function handleDelete(id) {
-    if (!window.confirm("Ye sawal delete karna hai?")) return;
+    if (!window.confirm("Delete this question?")) return;
     setError("");
     try {
       await api.delete(`/questions/${id}`);
       await loadQuestions(subcategoryId);
     } catch (err) {
-      setError(err.response?.data?.message || "Delete nahi hua (is sawal ki attempts maujood ho sakti hain)");
+      setError(err.response?.data?.message || "Could not delete (this question may have attempts)");
     }
   }
 
@@ -155,13 +155,13 @@ export default function Admin() {
         <div className="bg-white rounded-lg shadow p-4 space-y-3">
           <div className="grid sm:grid-cols-2 gap-3">
             <select value={categoryId} onChange={(e) => onCategoryChange(e.target.value)} className="border rounded px-3 py-2">
-              <option value="">Category chuno</option>
+              <option value="">Select category</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
             </select>
             <select value={subcategoryId} onChange={(e) => onSubcategoryChange(e.target.value)} disabled={!categoryId} className="border rounded px-3 py-2">
-              <option value="">Subcategory chuno</option>
+              <option value="">Select subcategory</option>
               {subcategories.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
               ))}
@@ -172,7 +172,7 @@ export default function Admin() {
               <input
                 value={newSub}
                 onChange={(e) => setNewSub(e.target.value)}
-                placeholder="Nayi subcategory ka naam"
+                placeholder="New subcategory name"
                 className="flex-1 border rounded px-3 py-2"
               />
               <button type="button" onClick={addSubcategory} className="bg-gray-200 rounded px-3 py-2 hover:bg-gray-300">
@@ -184,7 +184,7 @@ export default function Admin() {
 
         {subcategoryId && (
           <form onSubmit={handleSave} className="bg-white rounded-lg shadow p-4 space-y-3">
-            <h2 className="font-semibold">{editingId ? "Sawal edit karo" : "Naya sawal"}</h2>
+            <h2 className="font-semibold">{editingId ? "Edit question" : "New question"}</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="border rounded px-3 py-2">
                 <option value="MCQ">MCQ</option>
@@ -199,7 +199,7 @@ export default function Admin() {
             <textarea
               required
               rows={3}
-              placeholder="Sawal likho"
+              placeholder="Write the question"
               value={form.questionText}
               onChange={(e) => setForm({ ...form, questionText: e.target.value })}
               className="w-full border rounded px-3 py-2"
@@ -209,7 +209,7 @@ export default function Admin() {
               <div className="space-y-2">
                 {form.options.map((o, i) => (
                   <div key={i} className="flex items-center gap-2">
-                    <input type="radio" name="correct" checked={o.correct} onChange={() => setCorrect(i)} title="Sahi jawab" />
+                    <input type="radio" name="correct" checked={o.correct} onChange={() => setCorrect(i)} title="Correct answer" />
                     <input
                       required
                       value={o.text}
@@ -229,7 +229,7 @@ export default function Admin() {
                         }
                         className="text-red-600 text-sm"
                       >
-                        Hatao
+                        Remove
                       </button>
                     )}
                   </div>
@@ -240,7 +240,7 @@ export default function Admin() {
                     onClick={() => setForm((f) => ({ ...f, options: [...f.options, { text: "", correct: false }] }))}
                     className="text-sm text-indigo-600"
                   >
-                    + Option add karo
+                    + Add option
                   </button>
                 )}
               </div>
@@ -276,7 +276,7 @@ export default function Admin() {
 
         {subcategoryId && (
           <div className="space-y-3">
-            <h2 className="font-semibold">Is subcategory ke sawal ({questions.length})</h2>
+            <h2 className="font-semibold">Questions in this subcategory ({questions.length})</h2>
             {questions.map((q) => (
               <div key={q.id} className="bg-white rounded-lg shadow p-4 flex justify-between gap-4">
                 <div>
