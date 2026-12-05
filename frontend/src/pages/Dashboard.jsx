@@ -22,18 +22,17 @@ export default function Dashboard() {
         {error && <p className="text-red-600">{error}</p>}
         <div className="grid sm:grid-cols-2 gap-4">
           {categories.map((c) => (
-            <div key={c.id} className="bg-white rounded-lg shadow p-4">
+            <Link
+              key={c.id}
+              to={`/category/${c.id}`}
+              state={{ name: c.name }}
+              className="bg-white rounded-lg shadow p-4 hover:shadow-md hover:ring-1 hover:ring-indigo-300 transition"
+            >
               <h2 className="font-semibold">{c.name}</h2>
               <p className="text-sm text-gray-600">{c.description}</p>
-            </div>
+            </Link>
           ))}
         </div>
-        <Link
-          to="/practice/1"
-          className="inline-block bg-indigo-600 text-white rounded px-4 py-2 hover:bg-indigo-700"
-        >
-          Practice shuru karo (Stacks and Queues)
-        </Link>
       </main>
     </div>
   );
