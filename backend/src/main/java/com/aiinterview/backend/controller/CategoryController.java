@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.aiinterview.backend.dto.CategoryRequest;
 import com.aiinterview.backend.dto.CategoryResponse;
+import com.aiinterview.backend.dto.SubcategoryRequest;
 import com.aiinterview.backend.dto.SubcategoryResponse;
 import com.aiinterview.backend.service.CategoryService;
 import com.aiinterview.backend.service.SubcategoryService;
@@ -43,6 +44,14 @@ public class CategoryController {
     @GetMapping("/{id}/subcategories")
     public List<SubcategoryResponse> subcategories(@PathVariable Integer id) {
         return subcategoryService.findByCategory(id);
+    }
+
+    @PostMapping("/{id}/subcategories")
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMIN')")
+    public SubcategoryResponse createSubcategory(@PathVariable Integer id,
+                                                 @Valid @RequestBody SubcategoryRequest request) {
+        return subcategoryService.create(id, request);
     }
 
     @PostMapping

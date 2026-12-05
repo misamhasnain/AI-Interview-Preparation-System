@@ -18,6 +18,9 @@ export default function Navbar() {
         </Link>
         {user && (
           <div className="flex items-center gap-4 text-sm">
+                        {user.role === "ADMIN" && (
+              <Link to="/admin" className="text-indigo-600 font-medium">Admin</Link>
+            )}
             <span className="text-gray-600">{user.email}</span>
             <button
               onClick={handleLogout}

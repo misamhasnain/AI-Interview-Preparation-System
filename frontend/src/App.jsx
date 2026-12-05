@@ -6,6 +6,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Practice from "./pages/Practice";
 import Category from "./pages/Category";
+import AdminRoute from "./components/AdminRoute";
+import Admin from "./pages/Admin";
 
 export default function App() {
   return (
@@ -18,6 +20,7 @@ export default function App() {
                     <Route path="/category/:categoryId" element={<ProtectedRoute><Category /></ProtectedRoute>} />
           <Route path="/practice/:subcategoryId" element={<ProtectedRoute><Practice /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
+                    <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
