@@ -38,6 +38,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
+        @ExceptionHandler(GeminiException.class)
+    public ResponseEntity<Map<String, Object>> handleGemini(GeminiException ex) {
+        return build(ex.getStatus(), ex.getMessage());
+    }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {

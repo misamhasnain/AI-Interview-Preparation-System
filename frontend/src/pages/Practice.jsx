@@ -11,6 +11,8 @@ export default function Practice() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+    const [feedback, setFeedback] = useState({}); // questionId -> text
+  const [feedbackLoading, setFeedbackLoading] = useState({}); // questionId -> bool
 
   useEffect(() => {
     api
@@ -47,6 +49,25 @@ export default function Practice() {
   function resultFor(questionId) {
     return result?.results.find((r) => r.questionId === questionId);
   }
+
+    async function getFeedback(q) {
+    setFeedbackLoading((s) => ({ ...s, [q.id]: true }));
+    try {
+      const { data } = await api.post("/ai/feedback", {
+        questionId: q.id,
+        answerText: texts[q.id],
+      });
+      setFeedback((s) => ({ ...s, [q.id]: data.feedback }));
+    } catch (err) {
+      setFeedback((s) => ({
+        ...s,
+        [q.id]: err.response?.data?.message || "AI feedback nahi mila",
+      }));
+    } finally {
+      setFeedbackLoading((s) => ({ ...s, [q.id]: false }));
+    }
+  }
+
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -113,6 +134,23 @@ export default function Practice() {
                   )}
                   {r.explanation && <p>Explanation: {r.explanation}</p>}
                   {r.modelAnswer && <p>Model answer: {r.modelAnswer}</p>}
+                </div>
+              )}
+
+                            {r && q.type !== "MCQ" && texts[q.id]?.trim() && (
+                <div className="space-y-2">
+                  <button
+                    onClick={() => getFeedback(q)}
+                    disabled={feedbackLoading[q.id]}
+                    className="text-sm bg-indigo-100 text-indigo-700 rounded px-3 py-1 hover:bg-indigo-200 disabled:opacity-60"
+                  >
+                    {feedbackLoading[q.id] ? "AI soch raha hai..." : "Get AI feedback"}
+                  </button>
+                  {feedback[q.id] && (
+                    <p className="text-sm bg-indigo-50 border border-indigo-100 rounded p-3 whitespace-pre-wrap">
+                      {feedback[q.id]}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
