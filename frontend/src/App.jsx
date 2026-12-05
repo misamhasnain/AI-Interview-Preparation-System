@@ -8,6 +8,7 @@ import Practice from "./pages/Practice";
 import Category from "./pages/Category";
 import AdminRoute from "./components/AdminRoute";
 import Admin from "./pages/Admin";
+import History from "./pages/History";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/practice/:subcategoryId" element={<ProtectedRoute><Practice /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
                     <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
+                              <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
