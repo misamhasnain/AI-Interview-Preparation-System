@@ -144,7 +144,7 @@ export default function Practice() {
                     disabled={feedbackLoading[q.id]}
                     className="text-sm bg-indigo-100 text-indigo-700 rounded px-3 py-1 hover:bg-indigo-200 disabled:opacity-60"
                   >
-                    {feedbackLoading[q.id] ? "AI soch raha hai..." : "Get AI feedback"}
+                    {feedbackLoading[q.id] ? "AI is thinking..." : "Get AI feedback"}
                   </button>
                   {feedback[q.id] && (
                     <p className="text-sm bg-indigo-50 border border-indigo-100 rounded p-3 whitespace-pre-wrap">
@@ -163,7 +163,7 @@ export default function Practice() {
             disabled={submitting}
             className="bg-indigo-600 text-white rounded px-4 py-2 hover:bg-indigo-700 disabled:opacity-60"
           >
-            {submitting ? "Submit ho raha hai..." : "Submit"}
+            {submitting ? "Submitting..." : "Submit"}
           </button>
         )}
         {result && (
