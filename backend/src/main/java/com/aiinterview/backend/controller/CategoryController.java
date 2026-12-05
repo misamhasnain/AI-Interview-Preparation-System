@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.aiinterview.backend.dto.CategoryRequest;
 import com.aiinterview.backend.dto.CategoryResponse;
+import com.aiinterview.backend.dto.SubcategoryResponse;
 import com.aiinterview.backend.service.CategoryService;
+import com.aiinterview.backend.service.SubcategoryService;
 
 import jakarta.validation.Valid;
 
@@ -25,14 +27,22 @@ import jakarta.validation.Valid;
 public class CategoryController {
 
     private final CategoryService categoryService;
+    private final SubcategoryService subcategoryService;
 
-    public CategoryController(CategoryService categoryService) {
+    public CategoryController(CategoryService categoryService,
+                              SubcategoryService subcategoryService) {
         this.categoryService = categoryService;
+        this.subcategoryService = subcategoryService;
     }
 
     @GetMapping
     public List<CategoryResponse> list() {
         return categoryService.findAll();
+    }
+
+    @GetMapping("/{id}/subcategories")
+    public List<SubcategoryResponse> subcategories(@PathVariable Integer id) {
+        return subcategoryService.findByCategory(id);
     }
 
     @PostMapping
